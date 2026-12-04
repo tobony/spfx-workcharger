@@ -1,0 +1,564 @@
+// 색상은 역할(token) 단위로만 정의하고, 다크 테마는 같은 계열의 다크용 단계로 교체한다.
+// 시리즈 색 2개(주담당/부담당)는 dataviz validator로 라이트/다크 모두 검증됨.
+.workCharger {
+  --wc-surface: #fcfcfb;
+  --wc-plane: #f9f9f7;
+  --wc-text-primary: #0b0b0b;
+  --wc-text-secondary: #52514e;
+  --wc-text-muted: #898781;
+  --wc-grid: #e1e0d9;
+  --wc-axis: #c3c2b7;
+  --wc-border: rgba(11, 11, 11, 0.1);
+  --wc-series-primary: #2a78d6;
+  --wc-series-secondary: #eb6834;
+  --wc-on-series: #ffffff;
+  --wc-warning: #fab219;
+  --wc-neutral-band: #898781;
+  --wc-hover: rgba(11, 11, 11, 0.04);
+
+  color: var(--wc-text-primary);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+
+  &.dark {
+    --wc-surface: #1a1a19;
+    --wc-plane: #0d0d0d;
+    --wc-text-primary: #f0efec;
+    --wc-text-secondary: #c3c2b7;
+    --wc-text-muted: #898781;
+    --wc-grid: #2c2c2a;
+    --wc-axis: #383835;
+    --wc-border: rgba(255, 255, 255, 0.1);
+    --wc-series-primary: #3987e5;
+    --wc-series-secondary: #d95926;
+    --wc-hover: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.headerRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.subtitle {
+  color: var(--wc-text-secondary);
+  font-size: 13px;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.filterItem {
+  min-width: 140px;
+}
+
+.filterWide {
+  min-width: 200px;
+  max-width: 280px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 4px 0 8px;
+  color: var(--wc-text-secondary);
+  font-size: 12px;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 16px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.swatchPrimary {
+  background: var(--wc-series-primary);
+}
+
+.swatchSecondary {
+  background: var(--wc-series-secondary);
+}
+
+.swatchOngoing {
+  background: var(--wc-text-muted);
+  border-radius: 2px 0 0 2px;
+}
+
+.swatchGap {
+  background: repeating-linear-gradient(45deg, var(--wc-warning) 0 2px, transparent 2px 5px);
+  border: 1px solid var(--wc-warning);
+}
+
+.swatchOverlap {
+  background: repeating-linear-gradient(135deg, var(--wc-neutral-band) 0 2px, transparent 2px 5px);
+  border: 1px solid var(--wc-neutral-band);
+}
+
+.swatchToday {
+  width: 2px;
+  height: 14px;
+  background: var(--wc-text-primary);
+}
+
+// ---------- Timeline ----------
+.timeline {
+  position: relative;
+  overflow: auto;
+  max-height: 70vh;
+  background: var(--wc-surface);
+  border: 1px solid var(--wc-border);
+  border-radius: 8px;
+}
+
+.timelineInner {
+  position: relative;
+}
+
+.axisRow {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  background: var(--wc-surface);
+  border-bottom: 1px solid var(--wc-axis);
+}
+
+.corner {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  flex: none;
+  background: var(--wc-surface);
+  border-right: 1px solid var(--wc-grid);
+  color: var(--wc-text-muted);
+  font-size: 12px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 12px 6px;
+  box-sizing: border-box;
+}
+
+.axis {
+  position: relative;
+  flex: none;
+}
+
+.axisTick {
+  position: absolute;
+  padding-left: 4px;
+  color: var(--wc-text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  border-left: 1px solid var(--wc-grid);
+  box-sizing: border-box;
+}
+
+.axisYear {
+  top: 0;
+  height: 24px;
+  line-height: 24px;
+  color: var(--wc-text-secondary);
+  font-weight: 600;
+}
+
+.axisMinor {
+  top: 24px;
+  height: 20px;
+  line-height: 20px;
+}
+
+.todayLabel {
+  position: absolute;
+  bottom: 2px;
+  transform: translateX(-50%);
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--wc-text-primary);
+  color: var(--wc-surface);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.body {
+  position: relative;
+}
+
+.gridOverlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gridLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--wc-grid);
+}
+
+.todayLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--wc-text-primary);
+  opacity: 0.55;
+  z-index: 2;
+}
+
+.row {
+  display: flex;
+  border-bottom: 1px solid var(--wc-grid);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover .rowLabel {
+    background: var(--wc-plane);
+  }
+}
+
+.rowLabel {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  flex: none;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  background: var(--wc-surface);
+  border-right: 1px solid var(--wc-grid);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.rowLabelText {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowSublabel {
+  color: var(--wc-text-muted);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plot {
+  position: relative;
+  flex: none;
+}
+
+.bar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 6px;
+  border: none;
+  border-radius: 4px;
+  color: var(--wc-on-series);
+  font: inherit;
+  font-size: 12px;
+  line-height: 22px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  box-sizing: border-box;
+
+  &:focus-visible {
+    outline: 2px solid var(--wc-text-primary);
+    outline-offset: 2px;
+  }
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+}
+
+// 막대 안 라벨: 스크롤 컨테이너 기준으로 행 머리글 바로 오른쪽에 붙는다.
+// (overflow: hidden을 막대에 주면 sticky가 동작하지 않으므로 사용하지 않는다)
+.barLabel {
+  position: sticky;
+  display: inline-block;
+}
+
+.barPrimary {
+  background: var(--wc-series-primary);
+}
+
+.barSecondary {
+  background: var(--wc-series-secondary);
+}
+
+.barOngoing {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.barDimmed {
+  opacity: 0.25;
+}
+
+.barSelected {
+  outline: 2px solid var(--wc-text-primary);
+  outline-offset: 2px;
+}
+
+.marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 0;
+}
+
+.markerGap {
+  background: repeating-linear-gradient(45deg, var(--wc-warning) 0 2px, transparent 2px 6px);
+  opacity: 0.55;
+}
+
+.markerOverlap {
+  background: repeating-linear-gradient(135deg, var(--wc-neutral-band) 0 2px, transparent 2px 6px);
+  opacity: 0.45;
+}
+
+.markerBadge {
+  position: absolute;
+  top: 2px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--wc-surface);
+  color: var(--wc-text-primary);
+  font-size: 11px;
+  cursor: help;
+  box-shadow: 0 0 0 1px var(--wc-border);
+}
+
+.tooltipLine {
+  white-space: nowrap;
+}
+
+.tooltipTitle {
+  font-weight: 600;
+}
+
+.empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--wc-text-secondary);
+  background: var(--wc-surface);
+  border: 1px solid var(--wc-border);
+  border-radius: 8px;
+}
+
+// ---------- Handover flow ----------
+.handover {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 200px;
+  padding: 12px;
+  box-sizing: border-box;
+  background: var(--wc-surface);
+  border: 1px solid var(--wc-border);
+  border-radius: 8px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--wc-plane);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--wc-text-primary);
+    outline-offset: 2px;
+  }
+}
+
+.stepCurrent {
+  box-shadow: inset 0 3px 0 var(--wc-series-primary);
+}
+
+.stepHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stepNo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--wc-series-primary);
+  color: var(--wc-on-series);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stepName {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.stepMeta {
+  color: var(--wc-text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepNote {
+  color: var(--wc-text-secondary);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--wc-plane);
+  border: 1px solid var(--wc-border);
+  color: var(--wc-text-secondary);
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 88px;
+  color: var(--wc-text-secondary);
+  font-size: 12px;
+  text-align: center;
+}
+
+.connectorArrow {
+  font-size: 20px;
+  line-height: 1;
+  color: var(--wc-text-muted);
+}
+
+.connectorWarn {
+  color: var(--wc-text-primary);
+  font-weight: 600;
+}
+
+.warnIcon {
+  color: var(--wc-warning);
+  margin-right: 2px;
+}
+
+.sectionTitle {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--wc-border);
+  border-radius: 16px;
+  background: var(--wc-surface);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.muted {
+  color: var(--wc-text-muted);
+}
+
+.detailRow {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--wc-grid);
+}
+
+.detailKey {
+  flex: none;
+  width: 80px;
+  color: var(--wc-text-secondary);
+}

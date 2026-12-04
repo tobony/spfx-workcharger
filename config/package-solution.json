@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "spfx-workcharger-client-side-solution",
+    "id": "c5b433ce-77b1-440e-af25-b9438bc263c4",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.24.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "spfx-workcharger description"
+      },
+      "longDescription": {
+        "default": "spfx-workcharger description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "spfx-workcharger Feature",
+        "description": "The feature that activates elements of the spfx-workcharger solution.",
+        "id": "23ae51bb-ddaf-4bf7-b758-d5f106e14cb2",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/spfx-workcharger.sppkg"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "subdir",
+    "solutionName": "spfx-workcharger",
+    "environment": "spo",
+    "packageManager": "npm",
+    "useGulp": false,
+    "componentType": "webpart",
+    "template": "react",
+    "componentName": "WorkCharger",
+    "componentDescription": "Project assignee history timeline",
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "26.14.0",
+    "sdksVersions": {},
+    "version": "1.24.2",
+    "libraryName": "spfx-workcharger",
+    "libraryId": "c5b433ce-77b1-440e-af25-b9438bc263c4",
+    "solutionShortDescription": "spfx-workcharger description",
+    "skipFeatureDeployment": true
+  }
+}

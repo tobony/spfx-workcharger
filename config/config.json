@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "work-charger-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/workCharger/WorkChargerWebPart.js",
+          "manifest": "./src/webparts/workCharger/WorkChargerWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "WorkChargerWebPartStrings": "lib/webparts/workCharger/loc/{locale}.js"
+  }
+}
