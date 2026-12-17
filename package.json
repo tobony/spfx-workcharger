@@ -8,6 +8,7 @@
   "scripts": {
     "build": "heft test --clean --production && heft package-solution --production",
     "clean": "heft clean",
+    "provision-lists": "node scripts/provision-lists.mjs",
     "eject-webpack": "heft eject-webpack",
     "start": "heft start --clean"
   },

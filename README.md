@@ -20,6 +20,29 @@ npm run start         # 호스티드 워크벤치용 개발 서버 (테넌트 �
 
 mise가 활성화되지 않은 셸에서는 `mise exec -- npm run build` 형태로 실행한다.
 
+> ⚠️ 셸에 `NODE_ENV=production` 이 걸려 있으면 테스트가 React production 빌드를 로드해
+> `act(...) is not supported in production builds of React` 로 실패한다.
+> 이 경우 `env -u NODE_ENV npm run build` 로 실행한다.
+
+## SharePoint 목록 프로비저닝 (4단계)
+
+```bash
+node scripts/provision-lists.mjs --site https://<tenant>.sharepoint.com/sites/<site>
+```
+
+- `m365 login` 으로 로그인된 상태에서 실행한다.
+- 멱등: 이미 있는 목록·필드는 그대로 두고, 없으면 만든 뒤 다시 읽어 검증한다.
+- `--dry-run` 은 변경 없이 할 작업만 출력한다.
+- 목록 이름은 `--projects-list`, `--assignments-list` 로 바꿀 수 있다.
+
+| 목록 | 필드 |
+|---|---|
+| `WorkChargerProjects` | `Title`(프로젝트명), `Code`(텍스트), `Status`(텍스트) |
+| `WorkChargerAssignments` | `Title`, `Project`(Lookup→WorkChargerProjects), `Assignee`(User), `Role`(Choice: Primary/Secondary), `StartDate`/`EndDate`(DateTime DateOnly), `HandoverNote`(Note) |
+
+웹파트 속성 창의 **데이터** 그룹에서 사이트 URL·목록 이름을 바꿀 수 있다.
+비워 두면 웹파트가 놓인 사이트와 기본 목록 이름을 사용한다.
+
 ## 구조
 
 ```
@@ -27,6 +50,8 @@ src/webparts/workCharger/
   models/IAssignment.ts            데이터 모델 (프로젝트, 담당 이력, 필터)
   services/IAssignmentRepository.ts 데이터 접근 인터페이스
   services/MockAssignmentRepository.ts 메모리 저장소 + sampleData.ts (가상 데이터)
+  services/SharePointAssignmentRepository.ts SharePoint 목록 저장소 (REST, People Picker)
+  scripts/provision-lists.mjs      목록·필드 프로비저닝 (m365 CLI, 멱등, dry-run)
   utils/dates.ts                    ISO 날짜 ↔ 일 번호, 기간 표기
   utils/timeline.ts                 행/막대/줄 배치, 공백·중복 검출, 인계 순서, 축 눈금
   components/WorkCharger.tsx        탭 + 필터 상태
@@ -59,5 +84,5 @@ src/webparts/workCharger/
 - [x] 1단계: 개발 환경 (SPFx 1.24.2, Node 26 via mise)
 - [x] 2단계: 샘플 데이터로 3개 화면 (프로젝트별 / 담당자별 / 인수인계 흐름) + 표 보기 + 상세 패널
 - [x] 3단계: 이력 추가·수정·삭제, 담당자 변경(기존 종료 + 신규 등록 한 번에)
-- [ ] 4단계: SharePoint List 프로비저닝 + 저장소 구현
+- [x] 4단계: SharePoint List 프로비저닝 + 저장소 구현
 - [ ] 5단계: 패키징·배포

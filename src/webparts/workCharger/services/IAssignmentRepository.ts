@@ -14,7 +14,7 @@ export interface IAssignmentRepository {
   deleteAssignment(id: number): Promise<void>;
   /**
    * 담당자 변경: 기존 이력 종료 + 새 이력 등록.
-   * SharePoint 구현에서는 한 batch로 보내 한쪽만 저장되는 상황을 줄인다.
+   * SharePoint 구현에서는 한쪽만 저장되는 상황을 줄이기 위해 실패 시 되돌림을 시도한다.
    */
   applyHandover(updated: IAssignment, created: NewAssignment): Promise<IAssignment>;
   /** 담당자 선택기용 사용자 검색. */

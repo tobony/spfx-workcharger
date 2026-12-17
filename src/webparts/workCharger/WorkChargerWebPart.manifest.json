@@ -24,7 +24,10 @@
     "properties": {
       "title": "",
       "defaultTab": "project",
-      "defaultZoom": "year"
+      "defaultZoom": "year",
+      "siteUrl": "",
+      "projectsListTitle": "WorkChargerProjects",
+      "assignmentsListTitle": "WorkChargerAssignments"
     }
   }]
 }
